@@ -4,7 +4,7 @@ Automatizované UI testy pre webovú aplikáciu [SauceDemo](https://saucedemo.co
 
 ## O testovanej aplikácii (SauceDemo)
 
-**SauceDemo** (Swag Labs) je ukážkový e-shop vytvorený spoločnosťou Sauce Labs, ktorý slúži ako cvičné prostredie pre automatizované testovanie webových aplikácií. 
+**SauceDemo** je cvičná webová aplikácia (e-shop) od spoločnosti Sauce Labs, ktorá slúži na tréning manuálneho a automatizovaného testovania softvéru.
 
 Aplikácia simuluje bežný nákupný proces – od prihlásenia, cez prezeranie a triedenie katalógu produktov, správu nákupného košíka až po samotné dokončenie objednávky (checkout). Súčasťou aplikácie sú aj preddefinované používateľské účty s rôznym správaním, ktoré umožňujú overiť pozitívne aj negatívne testovacie scenáre:
 
@@ -23,12 +23,26 @@ Aplikácia simuluje bežný nákupný proces – od prihlásenia, cez prezeranie
 
 ## Štruktúra projektu
 
+Projekt využíva návrhový vzor **Page Object Model (POM)**, ktorý oddeľuje logiku webových stránok od samotných testovacích scenárov:
+
 ```text
 Selenium_saucedemo/
-├── .allure/allure-2.29.0/         # Lokálna inštalácia nástroja Allure pre generovanie reportov
-├── src/                           # Zdrojové kódy (Page Object triedy a samotné testy)
-├── pom.xml                        # Konfigurácia Mavenu a projektové závislosti
-└── testng.xml                     # Konfigurácia testovacích sád (TestNG suite)
+├── .allure/allure-2.29.0/                 # Lokálna inštalácia nástroja Allure pre generovanie reportov
+├── src/
+│   ├── main/java/pages/                   # Page Object triedy (elementy a metódy stránok)
+│   │   ├── BasePage.java                  # Základná trieda so spoločnými metódami a WebDriverom
+│   │   ├── P01_LoginPage.java             # Prihlasovacia stránka (Login)
+│   │   ├── P02_InventoryPage.java         # Katalóg produktov a triedenie (Inventory)
+│   │   ├── P03_CartPage.java              # Nákupný košík (Cart)
+│   │   └── P04_CheckoutPage.java          # Proces dokončenia objednávky (Checkout)
+│   └── test/java/tests/                   # Testovacie triedy (TestNG)
+│       ├── BaseTest.java                  # Rodičovská trieda pre všetky testovacie triedy v balíčku "tests"
+│       ├── T01_LoginTest.java             # Testy prihlásenia
+│       ├── T02_InventoryTest.java         # Testy katalógu produktov
+│       ├── T03_CartTest.java              # Testy nákupného košíka
+│       └── T04_CheckoutTest.java          # End-to-end testy objednávky
+├── pom.xml                                # Konfigurácia Mavenu a projektové závislosti
+└── testng.xml                             # Konfigurácia testovacích sád (TestNG suite)
 ```
 
 ## Požiadavky pred spustením
