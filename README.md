@@ -96,4 +96,26 @@ mvn allure:serve
 * Dokončenie objednávky (Checkout proces)
 * Filtrovanie a triedenie produktov
 
+## Ukážky z Allure reportu
+
+Po každom spustení testov sa generuje prehľadný **Allure Report**, ktorý vizualizuje úspešnosť testovacích sád, trvanie jednotlivých testov a detailný priebeh krokov (vrátane automatického priloženia snímky obrazovky v prípade zlyhania testu).
+
+### 1. Prehľad výsledkov (Overview)
+![Allure Report 01](allureReport_screenshots/AllureReport_01.png)
+
+### 2. Testovacie sady a scenáre (Suites) - úspešný test
+![Allure Report 02](allureReport_screenshots/AllureReport_02.png)
+
+### 3. Testovacie sady a scenáre (Suites) - neúspešný test
+![Allure Report 03](allureReport_screenshots/AllureReport_03.png)
+
+### 4. Detail priebehu testu (Behaviors)
+![Allure Report 04](allureReport_screenshots/AllureReport_04.png)
+
+### 5. Detail krokov (Packages)
+![Allure Report 05](allureReport_screenshots/AllureReport_05.png)
+
+### 6. Grafy (Graphs)
+![Allure Report 06](allureReport_screenshots/AllureReport_06.png)
+
   
